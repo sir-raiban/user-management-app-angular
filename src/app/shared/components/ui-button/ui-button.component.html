@@ -1,0 +1,39 @@
+@if (routerLink) {
+
+  <a
+  [routerLink]="routerLink"
+  class="px-3 py-2 rounded-md text-white cursor-pointer"
+  [class.bg-blue-600]="variant === 'primary'"
+  [class.hover:bg-blue-800]="variant === 'primary'"
+  [class.bg-green-600]="variant === 'success'"
+  [class.hover:bg-green-800]="variant === 'success'"
+  [class.bg-red-600]="variant === 'danger'"
+  [class.hover:bg-red-800]="variant === 'danger'"
+  [class.bg-yellow-600]="variant === 'warning'"
+  [class.hover:bg-yellow-800]="variant === 'warning'"
+  [class.bg-gray-600]="variant === 'secondary'"
+  [class.hover:bg-gray-800]="variant === 'secondary'"
+  >
+  {{ label }}
+  </a>
+}
+@else {
+
+  <button
+  [type]="type"
+  class="px-3 py-1 rounded-md text-white cursor-pointer"
+  [class.bg-blue-600]="variant === 'primary'"
+  [class.hover:bg-blue-800]="variant === 'primary'"
+  [class.bg-green-600]="variant === 'success'"
+  [class.hover:bg-green-800]="variant === 'success'"
+  [class.bg-red-600]="variant === 'danger'"
+  [class.hover:bg-red-800]="variant === 'danger'"
+  [class.bg-yellow-600]="variant === 'warning'"
+  [class.hover:bg-yellow-800]="variant === 'warning'"
+  [class.bg-gray-600]="variant === 'secondary'"
+  [class.hover:bg-gray-800]="variant === 'secondary'"
+  >
+  {{ label }}
+  </button>
+
+}

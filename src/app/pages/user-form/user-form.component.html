@@ -1,0 +1,40 @@
+<div class="max-w-xl mx-auto p-6">
+
+  <h1 class="text-2xl font-bold mb-4">
+    {{
+      isEdit ? 'Edit User' : 'Create User'
+    }}
+  </h1>
+
+  <form class="space-y-4" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div>
+      <label>Name</label>
+
+      <app-ui-input [control]="form.controls.name" label="Name" placeholder="Enter name"></app-ui-input>
+
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <p class="text-red-500 text-sm">Name is required</p>
+      }
+    </div>
+
+    <div>
+      <label>Email</label>
+
+      <app-ui-input [control]="form.controls.email" label="Email" placeholder="Enter email"></app-ui-input>
+
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p class="text-red-500 text-sm">Valid Email required</p>
+      }
+    </div>
+
+    <app-ui-button
+      type="submit"
+      variant="success"
+      label="{{
+        isEdit ? 'Update User' : 'Create User'
+      }}"
+    />
+
+  </form>
+</div>

@@ -1,0 +1,63 @@
+<div class="max-w-5xl mx-auto p-6">
+  <div class="flex justify-between mb-4">
+    <h1 class="text-2xl font-bold">User Management</h1>
+
+    <app-ui-button
+      label="Add User"
+      routerLink="/users/create"
+      variant="primary"
+    />
+  </div>
+
+  <app-ui-input
+    [control]="searchControl"
+    placeholder="Search user..."
+  />
+
+  <table class="w-full border">
+    <thead>
+      <tr class="bg-gray-100">
+        <td class="border p-2">Name</td>
+        <td class="border p-2">Email</td>
+        <td class="border p-2">Actions</td>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (user of paginatedUsers; track trackById(user)) {
+        <tr>
+          <td class="border p-2">{{ user.name }}</td>
+          <td class="border p-2">{{ user.email }}</td>
+          <td class="border p-2">
+            <app-ui-button label="Edit" variant="warning" routerLink="/users/edit/{{ user.id }}" class="mr-2" />
+
+            <app-ui-button label="Delete" variant="danger" (click)="delete(user.id)" />
+          </td>
+        </tr>
+      }
+
+      @if (isEmpty) {
+        <tr>
+          <td
+            colspan="3"
+            class="border"
+          >
+            <app-ui-empty-state
+              icon="🔍"
+              title="Data tidak ditemukan"
+              description="Coba gunakan kata kunci lain"
+            />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <app-ui-pagination
+    [page]="page"
+    [pageSize]="pageSize"
+    [totalItems]="filteredUsers.length"
+    (pageChange)="onPageChange($event)"
+  />
+
+</div>

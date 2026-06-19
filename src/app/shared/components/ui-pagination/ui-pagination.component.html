@@ -1,0 +1,25 @@
+<div class="flex items-center justify-end gap-2 mt-4">
+
+  <button
+    (click)="previous()"
+    [disabled]="page === 1"
+    class="px-3 py-1 border bg-blue-600 hover:bg-blue-800 text-white rounded-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+  >
+    Previous
+  </button>
+
+  <span>
+    Page {{ page }}
+    of
+    {{ totalPages }}
+  </span>
+
+  <button
+    (click)="next()"
+    [disabled]="page === totalPages"
+    class="px-3 py-1 border bg-blue-600 hover:bg-blue-800 text-white rounded-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+  >
+    Next
+  </button>
+
+</div>
